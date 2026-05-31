@@ -31,12 +31,6 @@ public class VanillaCheckBoxSkinDelegate extends AbstractWidget implements Vanil
 
         this.node = node;
         initLabeledWidget(node);
-        node.checkedProperty().addListener(this::onModelChange);
-    }
-
-    private void onModelChange() {
-        // В 1.21.4 мы рисуем состояние напрямую из node.isChecked(),
-        // поэтому здесь ничего дополнительно делать не нужно.
     }
 
     @Override
