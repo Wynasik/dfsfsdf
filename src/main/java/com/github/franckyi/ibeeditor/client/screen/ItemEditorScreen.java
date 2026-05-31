@@ -9,6 +9,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import com.github.franckyi.ibeeditor.client.guapitest.GuapiTestScreen;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -175,6 +176,7 @@ public class ItemEditorScreen extends Screen {
         int y = 62;
 
         addButton(x, y, 180, 20, "Скопировать данные", this::copyItemData);
+        addButton(x + 190, y, 180, 20, "GUAPI test", GuapiTestScreen::openClientSafe);
     }
 
     private void initPlaceholderTab(String text) {

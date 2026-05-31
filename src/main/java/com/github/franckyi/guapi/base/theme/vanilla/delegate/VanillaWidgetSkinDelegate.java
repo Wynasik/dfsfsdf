@@ -5,7 +5,6 @@ import com.github.franckyi.guapi.api.Renderable;
 import com.github.franckyi.guapi.api.event.*;
 import com.github.franckyi.guapi.api.node.Labeled;
 import com.github.franckyi.guapi.api.node.Node;
-import com.github.franckyi.ibeeditor.mixin.AbstractWidgetMixin;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 
@@ -54,10 +53,15 @@ public interface VanillaWidgetSkinDelegate extends Renderable, EventTarget, GuiE
         AbstractWidget widget = (AbstractWidget) this;
         widget.active = !node.isDisabled();
         widget.visible = node.isVisible();
+
         node.xProperty().addListener(widget::setX);
         node.yProperty().addListener(widget::setY);
         node.widthProperty().addListener(widget::setWidth);
-        node.heightProperty().addListener(((AbstractWidgetMixin) widget)::setHeight);
+
+        node.heightProperty().addListener(newVal -> {
+            // TODO 1.21.4: height sync disabled for initial GUAPI port
+        });
+
         node.disabledProperty().addListener(newVal -> widget.active = !newVal);
         node.visibleProperty().addListener(newVal -> widget.visible = newVal);
     }

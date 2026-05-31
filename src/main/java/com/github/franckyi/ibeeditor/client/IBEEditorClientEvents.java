@@ -7,6 +7,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import com.github.franckyi.ibeeditor.client.guapitest.GuapiTestScreen;
 
 @Mod.EventBusSubscriber(
         modid = IBEEditor.MOD_ID,
@@ -26,6 +27,10 @@ public class IBEEditorClientEvents {
             if (minecraft.player != null && minecraft.screen == null) {
                 minecraft.setScreen(new ItemEditorScreen());
             }
+        }
+
+        while (IBEEditorClient.OPEN_GUAPI_TEST.consumeClick()) {
+            GuapiTestScreen.openClientSafe();
         }
     }
 }
