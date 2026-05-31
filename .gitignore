@@ -6,3 +6,4 @@ run/
 out/
 logs/
 crash-reports/
+.tmp/
